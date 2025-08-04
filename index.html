@@ -154,12 +154,23 @@
             <div class="bg-white rounded-2xl shadow-2xl p-8">
                 <h2 class="text-4xl font-playfair font-bold text-gray-800 mb-8 text-center">Menu Management</h2>
                 
-                <!-- Add New Item Form -->
+                <!-- Menu Management Controls -->
                 <div class="bg-gray-50 rounded-xl p-6 mb-8">
-                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Add New Menu Item</h3>
+                    <div class="flex justify-between items-center mb-6">
+                        <h3 class="text-2xl font-semibold text-gray-800">Menu Management</h3>
+                        <div class="flex space-x-3">
+                            <select id="savedMenus" class="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                                <option value="">Load Saved Menu</option>
+                            </select>
+                            <button onclick="loadSavedMenu()" class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">Load</button>
+                            <button onclick="saveCurrentMenu()" class="bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors">Save Menu</button>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-lg font-semibold text-gray-800 mb-4">Add New Menu Item</h4>
                     <div class="grid md:grid-cols-2 gap-4">
                         <input type="text" id="itemName" placeholder="Item Name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
-                        <input type="text" id="itemPrice" placeholder="Price (e.g., $12.99)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <input type="text" id="itemPrice" placeholder="Price (e.g., Rs 450)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
                         <select id="itemCategory" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
                             <option value="">Select Category</option>
                             <option value="appetizers">Appetizers</option>
@@ -185,20 +196,20 @@
         // Menu data storage
         let menuData = {
             appetizers: [
-                { id: 1, name: "Truffle Arancini", price: "$14", description: "Crispy risotto balls with truffle oil and parmesan" },
-                { id: 2, name: "Burrata Caprese", price: "$16", description: "Fresh burrata with heirloom tomatoes and basil" }
+                { id: 1, name: "Truffle Arancini", price: "Rs 450", description: "Crispy risotto balls with truffle oil and parmesan" },
+                { id: 2, name: "Burrata Caprese", price: "Rs 520", description: "Fresh burrata with heirloom tomatoes and basil" }
             ],
             mains: [
-                { id: 3, name: "Grilled Salmon", price: "$28", description: "Atlantic salmon with lemon herb butter and seasonal vegetables" },
-                { id: 4, name: "Ribeye Steak", price: "$42", description: "12oz prime ribeye with garlic mashed potatoes" }
+                { id: 3, name: "Grilled Salmon", price: "Rs 890", description: "Atlantic salmon with lemon herb butter and seasonal vegetables" },
+                { id: 4, name: "Ribeye Steak", price: "Rs 1350", description: "12oz prime ribeye with garlic mashed potatoes" }
             ],
             desserts: [
-                { id: 5, name: "Tiramisu", price: "$12", description: "Classic Italian dessert with espresso and mascarpone" },
-                { id: 6, name: "Chocolate Lava Cake", price: "$14", description: "Warm chocolate cake with vanilla ice cream" }
+                { id: 5, name: "Tiramisu", price: "Rs 380", description: "Classic Italian dessert with espresso and mascarpone" },
+                { id: 6, name: "Chocolate Lava Cake", price: "Rs 450", description: "Warm chocolate cake with vanilla ice cream" }
             ],
             beverages: [
-                { id: 7, name: "House Wine", price: "$8", description: "Red or white wine selection" },
-                { id: 8, name: "Craft Beer", price: "$6", description: "Local brewery selection" }
+                { id: 7, name: "House Wine", price: "Rs 250", description: "Red or white wine selection" },
+                { id: 8, name: "Craft Beer", price: "Rs 180", description: "Local brewery selection" }
             ]
         };
 
@@ -228,6 +239,7 @@
             document.getElementById('qrView').classList.add('hidden');
             document.getElementById('adminView').classList.remove('hidden');
             renderAdminMenu();
+            loadSavedMenusList();
         }
 
         // Render menu for customers
@@ -313,6 +325,7 @@
             document.getElementById('itemDescription').value = '';
             
             renderAdminMenu();
+            updateCustomerMenu();
             
             // Show success message
             const button = event.target;
@@ -333,10 +346,79 @@
                 menuData[category] = menuData[category].filter(item => item.id !== id);
             });
             renderAdminMenu();
+            updateCustomerMenu();
+        }
+
+        // Update customer menu when admin makes changes
+        function updateCustomerMenu() {
+            if (!document.getElementById('menuView').classList.contains('hidden')) {
+                renderMenu();
+            }
+        }
+
+        // Save current menu
+        function saveCurrentMenu() {
+            const menuName = prompt('Enter a name for this menu (e.g., "Lunch Menu", "Dinner Special"):');
+            if (!menuName || menuName.trim() === '') {
+                return;
+            }
+            
+            const savedMenus = JSON.parse(localStorage.getItem('savedMenus') || '{}');
+            const timestamp = new Date().toLocaleString();
+            
+            savedMenus[menuName.trim()] = {
+                data: JSON.parse(JSON.stringify(menuData)),
+                savedAt: timestamp,
+                nextId: nextId
+            };
+            
+            localStorage.setItem('savedMenus', JSON.stringify(savedMenus));
+            loadSavedMenusList();
+            
+            // Show success message
+            alert(`Menu "${menuName.trim()}" saved successfully!`);
+        }
+
+        // Load saved menu
+        function loadSavedMenu() {
+            const selectedMenu = document.getElementById('savedMenus').value;
+            if (!selectedMenu) {
+                alert('Please select a menu to load');
+                return;
+            }
+            
+            const savedMenus = JSON.parse(localStorage.getItem('savedMenus') || '{}');
+            if (savedMenus[selectedMenu]) {
+                if (confirm(`Load "${selectedMenu}"? This will replace the current menu.`)) {
+                    menuData = JSON.parse(JSON.stringify(savedMenus[selectedMenu].data));
+                    nextId = savedMenus[selectedMenu].nextId || nextId;
+                    renderAdminMenu();
+                    updateCustomerMenu();
+                    alert(`Menu "${selectedMenu}" loaded successfully!`);
+                }
+            }
+        }
+
+        // Load saved menus list
+        function loadSavedMenusList() {
+            const savedMenus = JSON.parse(localStorage.getItem('savedMenus') || '{}');
+            const dropdown = document.getElementById('savedMenus');
+            
+            // Clear existing options except the first one
+            dropdown.innerHTML = '<option value="">Load Saved Menu</option>';
+            
+            Object.keys(savedMenus).forEach(menuName => {
+                const option = document.createElement('option');
+                option.value = menuName;
+                option.textContent = `${menuName} (${savedMenus[menuName].savedAt})`;
+                dropdown.appendChild(option);
+            });
         }
 
         // Initialize the app
         document.addEventListener('DOMContentLoaded', function() {
+            loadSavedMenusList();
+            
             if (isQRAccess()) {
                 // Hide navigation buttons for QR users
                 document.getElementById('navButtons').style.display = 'none';
@@ -352,5 +434,5 @@
             }
         });
     </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a18ba0e3586c0a',t:'MTc1NDM0NzExMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a1926633c46c0a',t:'MTc1NDM0NzM4OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
