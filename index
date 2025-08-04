@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vista Restaurant Menu</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-inter { font-family: 'Inter', sans-serif; }
+        
+        .menu-item {
+            transition: all 0.3s ease;
+        }
+        
+        .menu-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .admin-panel {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .qr-code {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-amber-50 to-orange-100 min-h-screen font-inter">
+    <!-- Navigation -->
+    <nav id="mainNav" class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-playfair font-bold text-gray-800">🍽️ Bella Vista</h1>
+                </div>
+                <div id="navButtons" class="flex space-x-4">
+                    <button onclick="showMenu()" class="px-4 py-2 text-gray-700 hover:text-amber-600 transition-colors">Menu</button>
+                    <button onclick="showQR()" class="px-4 py-2 text-gray-700 hover:text-amber-600 transition-colors">QR Code</button>
+                    <button onclick="showAdmin()" class="px-4 py-2 bg-amber-600 text-white rounded-lg hover:bg-amber-700 transition-colors">Admin</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Menu Display -->
+    <div id="menuView" class="max-w-6xl mx-auto p-6">
+        <div id="menuHeader" class="text-center mb-12">
+            <h2 class="text-5xl font-playfair font-bold text-gray-800 mb-4">Our Menu</h2>
+            <p class="text-xl text-gray-600 max-w-2xl mx-auto">Crafted with passion, served with love. Experience the finest flavors from our kitchen to your table.</p>
+        </div>
+
+        <!-- Menu Categories -->
+        <div id="menuContainer" class="space-y-12">
+            <!-- Appetizers -->
+            <div class="category-section">
+                <h3 class="text-3xl font-playfair font-semibold text-gray-800 mb-6 border-b-2 border-amber-500 pb-2">🥗 Appetizers</h3>
+                <div id="appetizers" class="grid md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- Main Courses -->
+            <div class="category-section">
+                <h3 class="text-3xl font-playfair font-semibold text-gray-800 mb-6 border-b-2 border-amber-500 pb-2">🍖 Main Courses</h3>
+                <div id="mains" class="grid md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- Desserts -->
+            <div class="category-section">
+                <h3 class="text-3xl font-playfair font-semibold text-gray-800 mb-6 border-b-2 border-amber-500 pb-2">🍰 Desserts</h3>
+                <div id="desserts" class="grid md:grid-cols-2 gap-6"></div>
+            </div>
+
+            <!-- Beverages -->
+            <div class="category-section">
+                <h3 class="text-3xl font-playfair font-semibold text-gray-800 mb-6 border-b-2 border-amber-500 pb-2">🥤 Beverages</h3>
+                <div id="beverages" class="grid md:grid-cols-2 gap-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QR Code View -->
+    <div id="qrView" class="hidden max-w-4xl mx-auto p-6 text-center">
+        <h2 class="text-4xl font-playfair font-bold text-gray-800 mb-8">Scan to View Menu</h2>
+        <div class="flex justify-center mb-8">
+            <div class="qr-code">
+                <svg width="200" height="200" viewBox="0 0 200 200">
+                    <!-- QR Code Pattern -->
+                    <rect width="200" height="200" fill="white"/>
+                    <!-- Corner squares -->
+                    <rect x="10" y="10" width="60" height="60" fill="black"/>
+                    <rect x="20" y="20" width="40" height="40" fill="white"/>
+                    <rect x="30" y="30" width="20" height="20" fill="black"/>
+                    
+                    <rect x="130" y="10" width="60" height="60" fill="black"/>
+                    <rect x="140" y="20" width="40" height="40" fill="white"/>
+                    <rect x="150" y="30" width="20" height="20" fill="black"/>
+                    
+                    <rect x="10" y="130" width="60" height="60" fill="black"/>
+                    <rect x="20" y="140" width="40" height="40" fill="white"/>
+                    <rect x="30" y="150" width="20" height="20" fill="black"/>
+                    
+                    <!-- Data pattern -->
+                    <rect x="90" y="10" width="10" height="10" fill="black"/>
+                    <rect x="110" y="10" width="10" height="10" fill="black"/>
+                    <rect x="90" y="30" width="10" height="10" fill="black"/>
+                    <rect x="110" y="30" width="10" height="10" fill="black"/>
+                    <rect x="90" y="50" width="10" height="10" fill="black"/>
+                    <rect x="110" y="50" width="10" height="10" fill="black"/>
+                    
+                    <rect x="10" y="90" width="10" height="10" fill="black"/>
+                    <rect x="30" y="90" width="10" height="10" fill="black"/>
+                    <rect x="50" y="90" width="10" height="10" fill="black"/>
+                    <rect x="10" y="110" width="10" height="10" fill="black"/>
+                    <rect x="30" y="110" width="10" height="10" fill="black"/>
+                    <rect x="50" y="110" width="10" height="10" fill="black"/>
+                    
+                    <rect x="130" y="90" width="10" height="10" fill="black"/>
+                    <rect x="150" y="90" width="10" height="10" fill="black"/>
+                    <rect x="170" y="90" width="10" height="10" fill="black"/>
+                    <rect x="130" y="110" width="10" height="10" fill="black"/>
+                    <rect x="150" y="110" width="10" height="10" fill="black"/>
+                    <rect x="170" y="110" width="10" height="10" fill="black"/>
+                    
+                    <!-- More data pattern -->
+                    <rect x="90" y="130" width="10" height="10" fill="black"/>
+                    <rect x="110" y="130" width="10" height="10" fill="black"/>
+                    <rect x="130" y="130" width="10" height="10" fill="black"/>
+                    <rect x="90" y="150" width="10" height="10" fill="black"/>
+                    <rect x="110" y="150" width="10" height="10" fill="black"/>
+                    <rect x="130" y="150" width="10" height="10" fill="black"/>
+                    <rect x="90" y="170" width="10" height="10" fill="black"/>
+                    <rect x="110" y="170" width="10" height="10" fill="black"/>
+                    <rect x="130" y="170" width="10" height="10" fill="black"/>
+                </svg>
+            </div>
+        </div>
+        <p class="text-lg text-gray-600 mb-4">Point your phone camera at this QR code to view our digital menu</p>
+        <p class="text-sm text-gray-500 mb-6">No app required - works with any smartphone camera</p>
+        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 max-w-md mx-auto">
+            <p class="text-sm text-blue-800 mb-2"><strong>For testing:</strong></p>
+            <a href="?qr=true" target="_blank" class="text-blue-600 hover:text-blue-800 underline text-sm">Click here to simulate QR code scan</a>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminView" class="hidden min-h-screen admin-panel">
+        <div class="max-w-6xl mx-auto p-6">
+            <div class="bg-white rounded-2xl shadow-2xl p-8">
+                <h2 class="text-4xl font-playfair font-bold text-gray-800 mb-8 text-center">Menu Management</h2>
+                
+                <!-- Add New Item Form -->
+                <div class="bg-gray-50 rounded-xl p-6 mb-8">
+                    <h3 class="text-2xl font-semibold text-gray-800 mb-4">Add New Menu Item</h3>
+                    <div class="grid md:grid-cols-2 gap-4">
+                        <input type="text" id="itemName" placeholder="Item Name" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <input type="text" id="itemPrice" placeholder="Price (e.g., $12.99)" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <select id="itemCategory" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                            <option value="">Select Category</option>
+                            <option value="appetizers">Appetizers</option>
+                            <option value="mains">Main Courses</option>
+                            <option value="desserts">Desserts</option>
+                            <option value="beverages">Beverages</option>
+                        </select>
+                        <button onclick="addMenuItem()" class="bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition-colors font-semibold">Add Item</button>
+                    </div>
+                    <textarea id="itemDescription" placeholder="Item Description" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent mt-4" rows="3"></textarea>
+                </div>
+
+                <!-- Current Menu Items -->
+                <div class="space-y-6">
+                    <h3 class="text-2xl font-semibold text-gray-800">Current Menu Items</h3>
+                    <div id="adminMenuList" class="space-y-4"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Menu data storage
+        let menuData = {
+            appetizers: [
+                { id: 1, name: "Truffle Arancini", price: "$14", description: "Crispy risotto balls with truffle oil and parmesan" },
+                { id: 2, name: "Burrata Caprese", price: "$16", description: "Fresh burrata with heirloom tomatoes and basil" }
+            ],
+            mains: [
+                { id: 3, name: "Grilled Salmon", price: "$28", description: "Atlantic salmon with lemon herb butter and seasonal vegetables" },
+                { id: 4, name: "Ribeye Steak", price: "$42", description: "12oz prime ribeye with garlic mashed potatoes" }
+            ],
+            desserts: [
+                { id: 5, name: "Tiramisu", price: "$12", description: "Classic Italian dessert with espresso and mascarpone" },
+                { id: 6, name: "Chocolate Lava Cake", price: "$14", description: "Warm chocolate cake with vanilla ice cream" }
+            ],
+            beverages: [
+                { id: 7, name: "House Wine", price: "$8", description: "Red or white wine selection" },
+                { id: 8, name: "Craft Beer", price: "$6", description: "Local brewery selection" }
+            ]
+        };
+
+        let nextId = 9;
+
+        // Check if accessed via QR code (simulate with URL parameter)
+        function isQRAccess() {
+            return window.location.search.includes('qr=true') || window.location.hash.includes('qr');
+        }
+
+        // View management
+        function showMenu() {
+            document.getElementById('menuView').classList.remove('hidden');
+            document.getElementById('qrView').classList.add('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+            renderMenu();
+        }
+
+        function showQR() {
+            document.getElementById('menuView').classList.add('hidden');
+            document.getElementById('qrView').classList.remove('hidden');
+            document.getElementById('adminView').classList.add('hidden');
+        }
+
+        function showAdmin() {
+            document.getElementById('menuView').classList.add('hidden');
+            document.getElementById('qrView').classList.add('hidden');
+            document.getElementById('adminView').classList.remove('hidden');
+            renderAdminMenu();
+        }
+
+        // Render menu for customers
+        function renderMenu() {
+            Object.keys(menuData).forEach(category => {
+                const container = document.getElementById(category);
+                container.innerHTML = '';
+                
+                menuData[category].forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'menu-item bg-white rounded-xl p-6 shadow-md';
+                    itemElement.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="text-xl font-semibold text-gray-800">${item.name}</h4>
+                            <span class="text-xl font-bold text-amber-600">${item.price}</span>
+                        </div>
+                        <p class="text-gray-600 leading-relaxed">${item.description}</p>
+                    `;
+                    container.appendChild(itemElement);
+                });
+            });
+        }
+
+        // Render menu for admin
+        function renderAdminMenu() {
+            const container = document.getElementById('adminMenuList');
+            container.innerHTML = '';
+            
+            Object.keys(menuData).forEach(category => {
+                const categoryDiv = document.createElement('div');
+                categoryDiv.className = 'bg-gray-50 rounded-lg p-4';
+                
+                const categoryTitle = document.createElement('h4');
+                categoryTitle.className = 'text-lg font-semibold text-gray-800 mb-3 capitalize';
+                categoryTitle.textContent = category.replace('mains', 'Main Courses');
+                categoryDiv.appendChild(categoryTitle);
+                
+                menuData[category].forEach(item => {
+                    const itemDiv = document.createElement('div');
+                    itemDiv.className = 'bg-white rounded-lg p-4 mb-3 flex justify-between items-center';
+                    itemDiv.innerHTML = `
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <h5 class="font-semibold text-gray-800">${item.name}</h5>
+                                <span class="font-bold text-amber-600">${item.price}</span>
+                            </div>
+                            <p class="text-gray-600 text-sm">${item.description}</p>
+                        </div>
+                        <button onclick="removeMenuItem(${item.id})" class="ml-4 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600 transition-colors">Remove</button>
+                    `;
+                    categoryDiv.appendChild(itemDiv);
+                });
+                
+                container.appendChild(categoryDiv);
+            });
+        }
+
+        // Add new menu item
+        function addMenuItem() {
+            const name = document.getElementById('itemName').value.trim();
+            const price = document.getElementById('itemPrice').value.trim();
+            const category = document.getElementById('itemCategory').value;
+            const description = document.getElementById('itemDescription').value.trim();
+            
+            if (!name || !price || !category || !description) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            const newItem = {
+                id: nextId++,
+                name: name,
+                price: price,
+                description: description
+            };
+            
+            menuData[category].push(newItem);
+            
+            // Clear form
+            document.getElementById('itemName').value = '';
+            document.getElementById('itemPrice').value = '';
+            document.getElementById('itemCategory').value = '';
+            document.getElementById('itemDescription').value = '';
+            
+            renderAdminMenu();
+            
+            // Show success message
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Added!';
+            button.classList.remove('bg-green-600', 'hover:bg-green-700');
+            button.classList.add('bg-green-500');
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.classList.remove('bg-green-500');
+                button.classList.add('bg-green-600', 'hover:bg-green-700');
+            }, 2000);
+        }
+
+        // Remove menu item
+        function removeMenuItem(id) {
+            Object.keys(menuData).forEach(category => {
+                menuData[category] = menuData[category].filter(item => item.id !== id);
+            });
+            renderAdminMenu();
+        }
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            if (isQRAccess()) {
+                // Hide navigation buttons for QR users
+                document.getElementById('navButtons').style.display = 'none';
+                // Show only menu view
+                showMenu();
+                // Add QR-specific styling
+                document.getElementById('menuHeader').innerHTML = `
+                    <h2 class="text-4xl font-playfair font-bold text-gray-800 mb-4">🍽️ Bella Vista Menu</h2>
+                    <p class="text-lg text-gray-600 max-w-2xl mx-auto">Welcome! Browse our delicious offerings below.</p>
+                `;
+            } else {
+                showMenu();
+            }
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96a18ba0e3586c0a',t:'MTc1NDM0NzExMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
